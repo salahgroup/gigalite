@@ -1,0 +1,189 @@
+{
+ "avant": {
+  "gros: tout affiché et compté": {
+   "G": [
+    1411,
+    1423,
+    1367
+   ]
+  },
+  "gros: premières lignes": {
+   "G": [
+    619.7,
+    1019.0,
+    544.2
+   ]
+  },
+  "gros: mémoire (Mo)": {
+   "G": [
+    20.0,
+    19.2,
+    19.4
+   ]
+  },
+  "gros: aller à la ligne 9 000 000": {
+   "G": [
+    32,
+    35,
+    32
+   ]
+  },
+  "gros: 6 sauts au hasard (moy.)": {
+   "G": [
+    108,
+    31,
+    32
+   ]
+  },
+  "gros: pages en continu, images/s": {
+   "G": [
+    96.0,
+    98.0,
+    96.5
+   ]
+  },
+  "gros: pages en continu, pire arrêt (ms)": {
+   "G": [
+    28,
+    28,
+    28
+   ]
+  },
+  "gros: filtrer un texte": {
+   "G": [
+    2206,
+    2479,
+    2464
+   ]
+  },
+  "gros: mémoire après filtre": {
+   "G": [
+    21.1,
+    22.7,
+    21.9
+   ]
+  },
+  "gros: trier une colonne": {
+   "G": [
+    12722,
+    10733,
+    16393
+   ]
+  },
+  "gros: mémoire après tri": {
+   "G": [
+    161.5,
+    158.4,
+    158.8
+   ]
+  },
+  "chiffrée: ouvrir (5 M lignes)": {
+   "G": [
+    773,
+    197,
+    732
+   ]
+  },
+  "chiffrée: filtrer un texte": {
+   "G": [
+    762,
+    0.0,
+    792
+   ]
+  }
+ },
+ "maintenant": {
+  "gros: tout affiché et compté": {
+   "G": [
+    1312,
+    729,
+    716
+   ]
+  },
+  "gros: premières lignes": {
+   "G": [
+    1040.4,
+    335.5,
+    427.7
+   ]
+  },
+  "gros: mémoire (Mo)": {
+   "G": [
+    20.1,
+    19.5,
+    20.0
+   ]
+  },
+  "gros: aller à la ligne 9 000 000": {
+   "G": [
+    31,
+    35,
+    37
+   ]
+  },
+  "gros: 6 sauts au hasard (moy.)": {
+   "G": [
+    97,
+    62,
+    32
+   ]
+  },
+  "gros: pages en continu, images/s": {
+   "G": [
+    94.0,
+    99.8,
+    97.5
+   ]
+  },
+  "gros: pages en continu, pire arrêt (ms)": {
+   "G": [
+    28,
+    30,
+    28
+   ]
+  },
+  "gros: filtrer un texte": {
+   "G": [
+    1313,
+    1121,
+    1500
+   ]
+  },
+  "gros: mémoire après filtre": {
+   "G": [
+    21.6,
+    22.5,
+    25.6
+   ]
+  },
+  "gros: trier une colonne": {
+   "G": [
+    2345,
+    2658,
+    2700
+   ]
+  },
+  "gros: mémoire après tri": {
+   "G": [
+    48.8,
+    48.9,
+    48.8
+   ]
+  },
+  "chiffrée: ouvrir (5 M lignes)": {
+   "G": [
+    281,
+    299,
+    320
+   ]
+  },
+  "chiffrée: filtrer un texte": {
+   "G": [
+    298,
+    302,
+    311
+   ]
+  }
+ },
+ "note": "base gros = 40 M lignes ; passe 2 de la base chiffrée, avant : manquée"
+}

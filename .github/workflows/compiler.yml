@@ -1,0 +1,66 @@
+name: compiler
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      systemes:
+        type: string
+        default: '["windows-latest", "ubuntu-latest", "macos-latest"]'
+permissions:
+  contents: read
+env:
+  MACOSX_DEPLOYMENT_TARGET: "11.0"
+jobs:
+  compiler:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systemes || '["windows-latest", "ubuntu-latest", "macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release --locked --lib --test moteur
+      - if: runner.os != 'macOS'
+        run: cargo build --release --locked
+      - if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir sortie
+          cp target/release/gigalite.exe sortie/GigaLite.exe
+          cp target/release/gigalite.exe sortie/GigaLite-installation.exe
+      - if: runner.os == 'Linux'
+        run: |
+          mkdir sortie
+          tar -C target/release -czf sortie/gigalite-linux.tar.gz gigalite
+      - if: runner.os == 'macOS'
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+          lipo -create -output gigalite target/aarch64-apple-darwin/release/gigalite target/x86_64-apple-darwin/release/gigalite
+          bash packaging/macos.sh gigalite sortie
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GigaLite-${{ runner.os }}
+          path: sortie
+  ouvrir-macos:
+    needs: compiler
+    if: contains(inputs.systemes || 'macos', 'macos')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: GigaLite-macOS
+          path: sortie
+      - run: bash packaging/essai-macos.sh sortie/GigaLite.dmg photos
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: photos-${{ matrix.os }}
+          path: photos
