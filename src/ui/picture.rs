@@ -15,8 +15,10 @@ pub static FONTS: LazyLock<Arc<usvg::fontdb::Database>> = LazyLock::new(|| {
 });
 
 pub fn png(svg: &str, scale: f32) -> Res<Vec<u8>> {
-    let opt = usvg::Options { fontdb: FONTS.clone(), font_family: "sans-serif".into(), ..Default::default() };
-    let tree = usvg::Tree::from_str(svg, &opt).map_err(|e| Error(e.to_string()))?;
+    let opt = usvg::Options { font_family: "sans-serif".into(), ..Default::default() };
+    let font = usvg::FontdbResolver::new(|| FONTS.clone());
+    let image_href = usvg::ImageHrefResolver { resolve_string: Box::new(|_, _, _| None), ..Default::default() };
+    let tree = usvg::Tree::from_str(svg, &opt, &usvg::Resolvers { image_href, font: &font }).map_err(|e| Error(e.to_string()))?;
     let s = tree.size();
     let k = scale.min(12_000.0 / s.width().max(s.height()));
     let (w, h) = ((s.width() * k).ceil() as u32, (s.height() * k).ceil() as u32);

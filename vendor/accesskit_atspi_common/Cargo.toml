@@ -1,0 +1,19 @@
+[package]
+name = "accesskit_atspi_common"
+version = "0.21.2"
+edition = "2024"
+license = "MIT"
+description = "AccessKit UI accessibility infrastructure: core AT-SPI translation layer, moved to zbus 6"
+repository = "https://github.com/AccessKit/accesskit"
+publish = false
+
+[features]
+simplified-api = []
+
+[dependencies]
+accesskit = "0.25.2"
+accesskit_consumer = "0.39.3"
+atspi-common = { path = "../atspi-common" }
+phf = { version = "0.14.0", features = ["macros"] }
+serde = "1.0"
+zbus = { version = "6.9", default-features = false }

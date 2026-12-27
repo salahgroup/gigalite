@@ -1,0 +1,22 @@
+[package]
+name = "accesskit_unix"
+version = "0.24.2"
+edition = "2024"
+license = "MIT"
+description = "AccessKit UI accessibility infrastructure: Linux adapter, moved to zbus 6"
+repository = "https://github.com/AccessKit/accesskit"
+publish = false
+
+[features]
+default = ["async-io"]
+async-io = []
+tokio = []
+
+[dependencies]
+accesskit = "0.25.2"
+accesskit_atspi_common = { path = "../accesskit_atspi_common" }
+async-channel = "2.1.1"
+atspi-common = { path = "../atspi-common" }
+futures-util = "0.3.27"
+serde = "1.0"
+zbus = { version = "6.9", default-features = false, features = ["default-rt", "proxy", "service"] }

@@ -8,7 +8,7 @@
 
 [![Build](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml/badge.svg)](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-2563eb)
+![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-2563eb)
 ![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-b7410e)
 ![SQLite 3.54.1](https://img.shields.io/badge/SQLite-3.54.1-0f80cc)
 ![Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-475569)
@@ -456,7 +456,7 @@ GigaLite is built on, among others:
 | [resvg](https://github.com/linebender/resvg) | SVG rendering | MIT or Apache-2.0 |
 | [RustCrypto](https://github.com/RustCrypto) | AES, HMAC, PBKDF2, SHA | MIT or Apache-2.0 |
 
-[`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt) contains the license texts of everything in the released program. Everything in the released program can be used under permissive terms. One test-only dependency, `colored`, is under MPL-2.0.
+[`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt) contains the license texts of everything in the released program. Everything in the released program can be used under permissive terms. One test-only dependency, `colored`, is under MPL-2.0. The [`vendor`](vendor/README.md) folder holds four adapted copies, which avoid packages with security notices.
 
 ## License
 

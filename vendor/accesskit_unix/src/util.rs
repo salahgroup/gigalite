@@ -1,0 +1,22 @@
+use accesskit_atspi_common::{Error as InternalError, PlatformNode};
+use zbus::fdo::Error as FdoError;
+
+use crate::atspi::ObjectId;
+
+pub(crate) fn map_error(source: ObjectId, error: InternalError) -> FdoError {
+    match error {
+        InternalError::Defunct | InternalError::UnsupportedInterface => {
+            FdoError::UnknownObject(source.path().to_string())
+        }
+        InternalError::TooManyChildren => FdoError::Failed("Too many children.".into()),
+        InternalError::IndexOutOfRange => FdoError::Failed("Index is too big.".into()),
+        InternalError::TooManyCharacters => FdoError::Failed("Too many characters.".into()),
+        InternalError::UnsupportedTextGranularity => {
+            FdoError::Failed("Unsupported text granularity.".into())
+        }
+    }
+}
+
+pub(crate) fn map_error_from_node(source: &PlatformNode, error: InternalError) -> FdoError {
+    map_error(ObjectId::from(source), error)
+}

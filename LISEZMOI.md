@@ -8,7 +8,7 @@
 
 [![Compilation](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml/badge.svg)](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-16a34a)](LICENSE)
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-2563eb)
+![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-2563eb)
 ![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-b7410e)
 ![SQLite 3.54.1](https://img.shields.io/badge/SQLite-3.54.1-0f80cc)
 ![Windows, Linux, macOS](https://img.shields.io/badge/plateformes-Windows%20%7C%20Linux%20%7C%20macOS-475569)
@@ -456,7 +456,7 @@ GigaLite repose entre autres sur :
 | [resvg](https://github.com/linebender/resvg) | Rendu SVG | MIT ou Apache-2.0 |
 | [RustCrypto](https://github.com/RustCrypto) | AES, HMAC, PBKDF2, SHA | MIT ou Apache-2.0 |
 
-[`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt) contient les textes de licence de tout ce que contient le programme publié. Tout ce que contient le programme publié est utilisable sous une licence permissive. Une dépendance qui ne sert qu'aux tests, `colored`, est sous MPL-2.0.
+[`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt) contient les textes de licence de tout ce que contient le programme publié. Tout ce que contient le programme publié est utilisable sous une licence permissive. Une dépendance qui ne sert qu'aux tests, `colored`, est sous MPL-2.0. Le dossier [`vendor`](vendor/README.md) contient quatre copies adaptées, pour éviter des paquets visés par une alerte de sécurité.
 
 ## Licence
 
