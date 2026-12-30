@@ -8,7 +8,7 @@
 
 [![Compilation](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml/badge.svg)](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-16a34a)](LICENSE)
-![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-2563eb)
+![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-2563eb)
 ![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-b7410e)
 ![SQLite 3.54.1](https://img.shields.io/badge/SQLite-3.54.1-0f80cc)
 ![Windows, Linux, macOS](https://img.shields.io/badge/plateformes-Windows%20%7C%20Linux%20%7C%20macOS-475569)

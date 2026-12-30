@@ -1,6 +1,6 @@
 [package]
 name = "gigalite"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 description = "Explorateur et éditeur SQLite natif, conçu pour les très grosses bases"
 license = "MIT"
