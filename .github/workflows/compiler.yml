@@ -2,11 +2,16 @@ name: compiler
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       systemes:
         type: string
         default: '["windows-latest", "ubuntu-latest", "macos-latest"]'
+      brouillon:
+        type: boolean
+        default: false
+        description: Créer une release brouillon avec les fichiers compilés
 permissions:
   contents: read
 env:
@@ -19,9 +24,9 @@ jobs:
         os: ${{ fromJSON(inputs.systemes || '["windows-latest", "ubuntu-latest", "macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cargo test --release --locked --lib --test moteur
-      - if: runner.os != 'macOS'
+      - if: runner.os == 'Windows'
         run: cargo build --release --locked
       - if: runner.os == 'Windows'
         shell: bash
@@ -31,18 +36,28 @@ jobs:
           cp target/release/gigalite.exe sortie/GigaLite-installation.exe
       - if: runner.os == 'Linux'
         run: |
+          python3 -m venv "$RUNNER_TEMP/zig"
+          "$RUNNER_TEMP/zig/bin/pip" install -q ziglang==0.15.2
+          export CARGO_ZIGBUILD_ZIG_PATH=$(echo "$RUNNER_TEMP"/zig/lib/python*/site-packages/ziglang/zig)
+          cargo install cargo-zigbuild --version 0.25.1 --locked
+          cargo zigbuild --release --locked --target x86_64-unknown-linux-gnu.2.30
+          bin=target/x86_64-unknown-linux-gnu/release
+          glibc=$(objdump -T $bin/gigalite | grep -oE 'GLIBC_[0-9.]+' | cut -d_ -f2 | sort -V | tail -1)
+          echo "glibc requise : $glibc"
+          test "$(printf '%s\n2.30\n' "$glibc" | sort -V | tail -1)" = 2.30
           mkdir sortie
-          tar -C target/release -czf sortie/gigalite-linux.tar.gz gigalite
+          tar -C $bin -czf sortie/gigalite-linux-x86_64.tar.gz gigalite
       - if: runner.os == 'macOS'
         run: |
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
           cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
           lipo -create -output gigalite target/aarch64-apple-darwin/release/gigalite target/x86_64-apple-darwin/release/gigalite
           bash packaging/macos.sh gigalite sortie
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: GigaLite-${{ runner.os }}
           path: sortie
+          retention-days: 14
   ouvrir-macos:
     needs: compiler
     if: contains(inputs.systemes || 'macos', 'macos')
@@ -53,14 +68,31 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: GigaLite-macOS
           path: sortie
       - run: bash packaging/essai-macos.sh sortie/GigaLite.dmg photos
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: photos-${{ matrix.os }}
           path: photos
+          retention-days: 14
+  publier:
+    needs: [compiler, ouvrir-macos]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.brouillon
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: artefacts
+          pattern: GigaLite-*
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BROUILLON: ${{ inputs.brouillon }}
+        run: bash packaging/publier.sh artefacts

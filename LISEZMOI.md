@@ -8,7 +8,7 @@
 
 [![Compilation](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml/badge.svg)](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-16a34a)](LICENSE)
-![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-2563eb)
+[![Dernière version](https://img.shields.io/github/v/release/salahgroup/gigalite?color=2563eb)](https://github.com/salahgroup/gigalite/releases/latest)
 ![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-b7410e)
 ![SQLite 3.54.1](https://img.shields.io/badge/SQLite-3.54.1-0f80cc)
 ![Windows, Linux, macOS](https://img.shields.io/badge/plateformes-Windows%20%7C%20Linux%20%7C%20macOS-475569)
@@ -110,6 +110,8 @@ Les données affichées sont fictives.
 ## Installation
 
 Les paquets sont sur la page [Releases](../../releases). On peut aussi [compiler le projet](#compiler).
+
+Les changements de chaque version : [CHANGELOG.md](CHANGELOG.md) (en anglais).
 
 | Système | Fichier | État |
 |---|---|---|
@@ -419,6 +421,10 @@ Quelques choix expliquent l'essentiel de la vitesse :
 - **Seulement ce qui se voit.** La grille charge des pages de lignes autour de l'écran, jamais la table entière.
 - **Les gros résultats vont sur le disque.** Un résultat de plusieurs millions de lignes est écrit dans un fichier temporaire, puis relu page par page. Ce fichier est chiffré quand la base l'est.
 - **Dessin par le processeur.** [egui](https://github.com/emilk/egui) construit l'interface et un petit moteur ne redessine que les zones qui changent. Cela évite la mémoire et le temps de démarrage d'un pilote graphique.
+
+## Publier une version
+
+Régler la version dans `Cargo.toml` et `Cargo.lock`, ajouter sa section dans `CHANGELOG.md`, pousser sur `main`, puis pousser le tag `vX.Y.Z`. Le [workflow](.github/workflows/compiler.yml) compile pour chaque système, vérifie et crée la release.
 
 ## Contribuer
 

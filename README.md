@@ -8,7 +8,7 @@
 
 [![Build](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml/badge.svg)](https://github.com/salahgroup/gigalite/actions/workflows/compiler.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
-![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-2563eb)
+[![Latest release](https://img.shields.io/github/v/release/salahgroup/gigalite?color=2563eb)](https://github.com/salahgroup/gigalite/releases/latest)
 ![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-b7410e)
 ![SQLite 3.54.1](https://img.shields.io/badge/SQLite-3.54.1-0f80cc)
 ![Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-475569)
@@ -110,6 +110,8 @@ The data shown is fictional.
 ## Installation
 
 Packages are listed on the [Releases](../../releases) page. You can also [build from source](#building-from-source).
+
+Changes in each version: [CHANGELOG.md](CHANGELOG.md).
 
 | System | File | State |
 |---|---|---|
@@ -419,6 +421,10 @@ A few choices explain most of the speed:
 - **Only what is visible.** The grid loads pages of rows around the screen, never the whole table.
 - **Large results go to disk.** A result of several million rows is written to a temporary file, then read back page by page. The file is encrypted when the database is.
 - **Drawn by the processor.** [egui](https://github.com/emilk/egui) builds the interface and a small renderer draws only the areas that change. This avoids the memory and start-up time of a graphics driver.
+
+## Publishing a version
+
+Set the version in `Cargo.toml` and `Cargo.lock`, add its section to `CHANGELOG.md`, push to `main`, then push the tag `vX.Y.Z`. The [workflow](.github/workflows/compiler.yml) builds every system, checks them and creates the release.
 
 ## Contributing
 
